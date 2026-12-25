@@ -160,7 +160,13 @@ app.use('/api', (_request, response) => {
 })
 
 app.use(express.static(join(root, 'dist')))
-app.get('*', (_request, response) => response.sendFile(join(root, 'dist', 'index.html')))
+app.get('*', (request, response) => {
+  if (/\.[a-z0-9]+$/i.test(request.path)) {
+    response.status(404).send('Resource not found')
+    return
+  }
+  response.sendFile(join(root, 'dist', 'index.html'))
+})
 
 app.listen(port, () => {
   console.log(`Renaatus API running at http://localhost:${port}`)
