@@ -1,4 +1,6 @@
-export const renaatusImage = (path) => path
+import { publicAsset } from '../utils/publicAsset'
+
+export const renaatusImage = (path) => publicAsset(path)
 
 const projectList = [
   {

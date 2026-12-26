@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import RenaatusImage from './RenaatusImage'
+import { publicAsset } from '../utils/publicAsset'
 
 export default function RenaatusVideo({
   src,
@@ -15,6 +16,7 @@ export default function RenaatusVideo({
   audioAvailable = false,
 }) {
   const [failed, setFailed] = useState(false)
+  const posterUrl = publicAsset(poster)
   const videoRef = useRef(null)
   const [playing, setPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(muted)
@@ -29,7 +31,7 @@ export default function RenaatusVideo({
   if (failed) {
     return (
       <RenaatusImage
-        src={poster}
+        src={posterUrl}
         alt={fallbackAlt}
         loading="eager"
         className={className}
@@ -63,7 +65,7 @@ export default function RenaatusVideo({
       <video
         ref={videoRef}
         className={className}
-        poster={poster}
+        poster={posterUrl}
         autoPlay={autoPlay}
         muted={isMuted}
         loop={loop}
@@ -77,9 +79,9 @@ export default function RenaatusVideo({
         aria-hidden={!controls}
       >
         {sources?.map((source) => (
-          <source key={source.src} src={source.src} media={source.media} type="video/mp4" />
+          <source key={source.src} src={publicAsset(source.src)} media={source.media} type="video/mp4" />
         ))}
-        {!sources && <source src={src} type="video/mp4" />}
+        {!sources && <source src={publicAsset(src)} type="video/mp4" />}
       </video>
       {controls && (
         <div className="renaatus-video__controls" aria-label="Video controls">

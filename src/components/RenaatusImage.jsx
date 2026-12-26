@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useState } from 'react'
+import { publicAsset } from '../utils/publicAsset'
 
-const fallback = '/images/film/aerial-context.jpg'
+const fallback = publicAsset('/images/film/aerial-context.jpg')
 
 const RenaatusImage = forwardRef(function RenaatusImage({
   src,
@@ -10,10 +11,10 @@ const RenaatusImage = forwardRef(function RenaatusImage({
   decoding = 'async',
   ...props
 }, ref) {
-  const [currentSrc, setCurrentSrc] = useState(src)
+  const [currentSrc, setCurrentSrc] = useState(publicAsset(src))
 
   useEffect(() => {
-    setCurrentSrc(src)
+    setCurrentSrc(publicAsset(src))
   }, [src])
 
   const handleError = () => {

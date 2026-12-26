@@ -6,13 +6,14 @@ import Magnetic from '../components/Magnetic'
 import RenaatusImage from '../components/RenaatusImage'
 import RenaatusVideo from '../components/RenaatusVideo'
 import { projects, renaatusImage } from '../data/projects'
+import { publicAsset } from '../utils/publicAsset'
 import {
   initHeroAnimation,
   initHorizontalProjects,
   initPageAnimations,
 } from '../animations/gsap'
 
-const heroPoster = '/images/film/aerial-context.jpg'
+const heroPoster = publicAsset('/images/film/aerial-context.jpg')
 
 export default function Home() {
   const ref = useRef(null)
@@ -38,8 +39,8 @@ export default function Home() {
           <RenaatusVideo
             poster={heroPoster}
             sources={[
-              { src: '/videos/brand-1080.mp4', media: '(min-width: 1024px)' },
-              { src: '/videos/brand-720.mp4' },
+              { src: publicAsset('/videos/brand-1080.mp4'), media: '(min-width: 1024px)' },
+              { src: publicAsset('/videos/brand-720.mp4') },
             ]}
             autoPlay
             muted
@@ -215,7 +216,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="journey-preview">
+      <section
+        className="journey-preview"
+        style={{ '--journey-image': `url("${publicAsset('/images/journey/erode-junction.jpg')}")` }}
+      >
         <div className="section-label" data-reveal><span>05</span><p>Our journey</p></div>
         <h2 data-reveal>From Erode to<br /><em>three countries.</em></h2>
         <p data-reveal>18 milestones across four chapters — the projects, plants and people that shaped Renaatus.</p>
@@ -277,8 +281,8 @@ export default function Home() {
         </div>
         <div className="video-showcase__player" data-image-reveal>
           <RenaatusVideo
-            src="/videos/brand-1080.mp4"
-            poster="/images/film/aerial-context.jpg"
+            src={publicAsset('/videos/brand-1080.mp4')}
+            poster={heroPoster}
             controls
             muted={false}
             fallbackAlt="Renaatus architectural film poster"

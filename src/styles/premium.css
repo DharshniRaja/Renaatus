@@ -975,7 +975,7 @@
 .journey-preview {
   background:
     linear-gradient(rgba(8, 8, 8, 0.95), rgba(8, 8, 8, 0.95)),
-    url('/images/journey/erode-junction.jpg') center / cover;
+    var(--journey-image) center / cover;
 }
 
 .journey-preview h2 {

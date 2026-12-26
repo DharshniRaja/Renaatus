@@ -159,6 +159,7 @@ app.use('/api', (_request, response) => {
   response.status(404).json({ error: 'API endpoint not found.' })
 })
 
+app.use('/Renaatus', express.static(join(root, 'dist')))
 app.use(express.static(join(root, 'dist')))
 app.get('*', (request, response) => {
   if (/\.[a-z0-9]+$/i.test(request.path)) {

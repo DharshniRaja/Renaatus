@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { publicAsset } from '../utils/publicAsset'
 
-const logo = '/brand/renaatus.png'
+const logo = publicAsset('/brand/renaatus.png')
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
