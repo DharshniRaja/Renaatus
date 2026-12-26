@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { renaatusImage } from '../data/projects'
 import RenaatusImage from '../components/RenaatusImage'
 import { initPageAnimations } from '../animations/gsap'
@@ -43,10 +44,15 @@ export default function Manufacturing() {
       <section className="materials-section" data-reveal>
         <h2>Materials we make</h2>
         <ul>
-          {['AAC blocks', 'Rapid wall panels', 'Block adhesives (Renabond)', 'Ready-mix cement plaster (Renaplast)', 'Tile adhesives & grouts', 'Wall putty', 'Brick joint mortar', 'Ready-mix concrete', 'Floor hardeners', 'Fibre cement board', 'M-Sand', 'Bluemetal & aggregates'].map((item) => <li key={item}>{item}</li>)}
+          {['AAC blocks', 'Rapid wall panels', 'Block adhesives (Renabond)', 'Ready-mix cement plaster (Renaplast)', 'Tile adhesives & grouts', 'Wall putty', 'Brick joint mortar', 'Ready-mix concrete', 'Floor hardeners', 'Fibre cement board', 'M-Sand', 'Bluemetal & aggregates'].map((item, index) => (
+            <li key={item} data-index={String(index + 1).padStart(2, '0')}><span>{item}</span></li>
+          ))}
         </ul>
       </section>
-      <section className="manufacturing-cta"><h2>Looking for Renacon materials?</h2><Link to="/contact">Talk to the team</Link></section>
+      <section className="manufacturing-cta">
+        <h2>Looking for Renacon materials?</h2>
+        <Link className="button button--gold" to="/contact">Talk to the team <ArrowUpRight /></Link>
+      </section>
     </main>
   )
 }

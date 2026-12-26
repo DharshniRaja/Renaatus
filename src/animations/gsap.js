@@ -91,6 +91,43 @@ export const initPageAnimations = (scope) => {
         },
       )
     })
+
+    gsap.utils.toArray('[data-timeline-line]').forEach((element) => {
+      gsap.fromTo(
+        element,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          duration: 1.6,
+          ease: 'power3.inOut',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: element.parentElement,
+            start: 'top 72%',
+            end: 'bottom 55%',
+            scrub: 1,
+          },
+        },
+      )
+    })
+
+    gsap.utils.toArray('[data-progress]').forEach((element) => {
+      gsap.fromTo(
+        element,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1,
+          ease: 'power3.out',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: element,
+            start: 'top 92%',
+            once: true,
+          },
+        },
+      )
+    })
   }, scope)
 
   requestAnimationFrame(() => ScrollTrigger.refresh())

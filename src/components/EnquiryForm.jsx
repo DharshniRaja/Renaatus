@@ -53,34 +53,38 @@ export default function EnquiryForm() {
 
   return (
     <form className="enquiry-form" onSubmit={submit}>
-      <label>Full Name *<input name="name" value={form.name} onChange={update} required minLength={2} autoComplete="name" /></label>
-      <label>Email *<input name="email" value={form.email} onChange={update} required type="email" autoComplete="email" /></label>
-      <label>Phone Number<input name="phone" value={form.phone} onChange={update} type="tel" autoComplete="tel" /></label>
-      <label>Interested Project
-        <select name="project" value={form.project} onChange={update}>
-          <option>Renaatus Varam</option>
-          <option>Renaatus Irumathi</option>
-          <option>Renaatus Jawahiru</option>
-          <option>Renacon Materials</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>Enquiry Type
-        <select name="type" value={form.type} onChange={update}>
-          <option>Renaatus Varam</option>
-          <option>A project</option>
-          <option>Renacon</option>
-          <option>Partnership</option>
-          <option>Site visit</option>
-        </select>
-      </label>
-      <label>Message *<textarea name="message" value={form.message} onChange={update} required minLength={5} rows={5} /></label>
-      <label><input name="consent" type="checkbox" checked={form.consent} onChange={update} required />I consent to Renaatus storing this enquiry to reply to me.</label>
+      <div className="enquiry-form__grid">
+        <label><span>Full Name *</span><input name="name" value={form.name} onChange={update} required minLength={2} autoComplete="name" /></label>
+        <label><span>Email *</span><input name="email" value={form.email} onChange={update} required type="email" autoComplete="email" /></label>
+        <label><span>Phone Number</span><input name="phone" value={form.phone} onChange={update} type="tel" autoComplete="tel" /></label>
+        <label><span>Interested Project</span>
+          <select name="project" value={form.project} onChange={update}>
+            <option>Renaatus Varam</option>
+            <option>Renaatus Irumathi</option>
+            <option>Renaatus Jawahiru</option>
+            <option>Renacon Materials</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label><span>Enquiry Type</span>
+          <select name="type" value={form.type} onChange={update}>
+            <option>Renaatus Varam</option>
+            <option>A project</option>
+            <option>Renacon</option>
+            <option>Partnership</option>
+            <option>Site visit</option>
+          </select>
+        </label>
+        <label className="enquiry-form__message"><span>Message *</span><textarea name="message" value={form.message} onChange={update} required minLength={5} rows={6} /></label>
+      </div>
+      <label className="enquiry-form__consent"><input name="consent" type="checkbox" checked={form.consent} onChange={update} required /><span>I consent to Renaatus storing this enquiry to reply to me.</span></label>
       {status === 'error' && <p role="alert">{error}</p>}
-      <Magnetic>
-        <button type="submit" disabled={status === 'loading'}>{status === 'loading' ? 'Sending...' : 'Send Enquiry'}</button>
-      </Magnetic>
-      <p>Prefer WhatsApp? <a href="https://wa.me/919500444222" target="_blank" rel="noreferrer">Message the Renaatus team</a>.</p>
+      <div className="enquiry-form__actions">
+        <Magnetic>
+          <button className="button button--gold" type="submit" disabled={status === 'loading'}>{status === 'loading' ? 'Sending...' : 'Send Enquiry'}</button>
+        </Magnetic>
+        <a className="button button--outline" href="https://wa.me/919500444222" target="_blank" rel="noreferrer">Message on WhatsApp</a>
+      </div>
     </form>
   )
 }

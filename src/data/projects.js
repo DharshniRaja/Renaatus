@@ -119,7 +119,7 @@ const projectList = [
     status: 'Completed',
     year: '2018',
     description:
-      'A landmark housing project recognised with the Best Residential Building (Overseas) award.',
+      'A landmark housing project completed in the Maldives.',
     image: renaatusImage('/images/portfolio/ithaa-muiy.jpg'),
   },
   {
@@ -131,7 +131,7 @@ const projectList = [
     status: 'Completed',
     year: '2019',
     description:
-      'Completed on schedule and within the initial estimated cost, with timely completion appreciated by Prime Minister Narendra Modi.',
+      'Completed on schedule and within the initial estimated cost.',
     image: renaatusImage('/images/portfolio/supreme-court-mauritius.jpg'),
   },
   {
@@ -155,7 +155,7 @@ const projectList = [
     status: 'Completed',
     year: '2019',
     description:
-      'Completed early, earning a memento from the Chief Minister of Tamil Nadu.',
+      'Completed early as part of Renaatus infrastructure execution.',
     image: renaatusImage('/images/portfolio/erode-rob.jpg'),
   },
   {
@@ -178,7 +178,7 @@ const projectList = [
     status: 'Completed',
     year: '1974',
     description:
-      'The project that began the family’s construction legacy under Mr Palaniappa Gounder and the RPP Group.',
+      'The project that began the RPP construction legacy.',
     image: renaatusImage('/images/journey/erode-junction.jpg'),
   },
 ]
@@ -189,9 +189,9 @@ export const projects = projectList.map((project) => ({
 }))
 
 export const timeline = [
-  ['Roots', 'Where it began', 'Mr Palaniappa Gounder starts the family construction legacy.'],
+  ['Roots', 'Where it began', 'The RPP construction legacy begins with railway and infrastructure work.'],
   ['1974', 'RPP Punkodi Bluemetal', 'Stone quarrying, material supply and transport operations begin.'],
-  ['1980s', 'A new generation', 'Mr R. P. Selvasundaram carries the construction and infrastructure operations forward.'],
+  ['1980s', 'A new generation', 'A new generation carries the construction and infrastructure operations forward.'],
   ['2008', 'Renaatus Group is founded', 'The group grows from the roots of the RPP Group.'],
   ['2011', 'Into the Maldives', 'International execution begins with projects for the Government of India.'],
   ['2012', 'Renacon AAC blocks', 'AAC block manufacturing begins under Renacon.'],

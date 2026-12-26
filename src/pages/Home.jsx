@@ -241,23 +241,6 @@ export default function Home() {
         <Link className="button button--outline" to="/journey" data-cursor="Legacy">Explore the timeline</Link>
       </section>
 
-      <section className="awards section-dark">
-        <div className="section-label" data-reveal><span>06</span><p>Markers of trust</p></div>
-        <h2 data-reveal>13 awards from<br /><em>government and industry.</em></h2>
-        <div className="awards__grid">
-          {[
-            ['2021', 'Lifetime Achievement Award', 'Global Real Estate Congress'],
-            ['2019', 'Early completion memento', 'Chief Minister of Tamil Nadu'],
-            ['2018', 'South India’s No. 1 AAC Brand', 'Times Network National Awards'],
-            ['2011', 'Vishwakarma Award', 'Construction Industry Development Council'],
-          ].map(([year, title, source]) => (
-            <article key={year} data-reveal>
-              <span>{year}</span><h3>{title}</h3><p>{source}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="cta">
         <div className="cta__media" data-image-reveal>
           <RenaatusImage src={renaatusImage('/images/film/dining-view.jpg')} alt="Renaatus architectural view" />

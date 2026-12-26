@@ -27,25 +27,27 @@ export default function ProjectStatus() {
         <div><strong data-counter="4" data-suffix="">4</strong><span>Manufacturing plants</span></div>
       </section>
       <section className="status-page__grid">
-        <article>
+        <article className="status-card" data-reveal>
           <RenaatusImage src={renaatusImage('/images/varam/brochure/gatehouse-dusk.jpg')} alt="Renaatus Varam under construction" />
           <p>Under construction · 2026</p>
           <h2>Renaatus Varam</h2>
           <p>Kalapatti, Coimbatore · 144 homes</p>
           <p>1 of 4 stages complete · Site update April 2026</p>
           <div className="status-progress" aria-label="Renaatus Varam construction progress">
-            <span style={{ '--progress': '25%' }} />
+            <span data-progress style={{ '--progress': '25%' }} />
           </div>
           <ol><li>Foundation — Complete</li><li>Structure — In progress</li><li>Blockwork — In progress</li><li>Finishes — Upcoming</li></ol>
-          <Link to="/projects/renaatus-varam">Project details</Link>
+          <Link className="button button--gold" to="/projects/renaatus-varam">Project details</Link>
         </article>
-        <article data-reveal>
+        <article className="status-card" data-reveal>
           <RenaatusImage src="/images/portfolio/irumathi.jpg" alt="Renaatus Irumathi" />
           <p>Under construction</p><h2>Renaatus Irumathi</h2><p>Maldives</p><p>Luxury residential project for local families.</p>
+          <Link className="button button--gold" to="/projects/renaatus-irumathi">Project details</Link>
         </article>
-        <article data-reveal>
+        <article className="status-card" data-reveal>
           <RenaatusImage src="/images/portfolio/hulhumale-apartments.jpg" alt="Renaatus Jawahiru" />
           <p>Under construction</p><h2>Renaatus Jawahiru</h2><p>Maldives</p><p>The third Renaatus real estate project in the Maldives.</p>
+          <Link className="button button--gold" to="/projects/renaatus-jawahiru">Project details</Link>
         </article>
       </section>
     </main>

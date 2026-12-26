@@ -7,7 +7,9 @@ export default function Footer() {
       <div className="footer__intro">
         <p className="eyebrow">Renaatus Group</p>
         <h2>Built with care.<br />Across generations.</h2>
-        <Link to="/contact" data-cursor="Enquire">Start a conversation <ArrowUpRight /></Link>
+        <Link className="button button--gold" to="/contact" data-cursor="Enquire">
+          Start a conversation <ArrowUpRight />
+        </Link>
       </div>
       <div className="footer__grid">
         <div>
