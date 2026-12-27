@@ -2327,6 +2327,68 @@ main:not(.home) > section .enquiry-form__consent input {
   margin-top: auto;
 }
 
+.quick-contact {
+  position: fixed;
+  z-index: 94;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(104px, calc(env(safe-area-inset-bottom) + 104px));
+  display: flex;
+  gap: 9px;
+  font-family: var(--sans);
+}
+
+.quick-contact__link {
+  min-height: 46px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: var(--cream);
+  background: #151513;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-contact__link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.quick-contact__link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.quick-contact__link--call {
+  color: #111;
+  border-color: var(--gold-light);
+  background: var(--gold);
+}
+
+.quick-contact__link--call:hover {
+  background: var(--gold-light);
+}
+
+.quick-contact__link--whatsapp {
+  border-color: #25d366;
+  background: #168f4e;
+}
+
+.quick-contact__link--whatsapp:hover {
+  background: #117a41;
+}
+
+.quick-contact__link:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
 .chatbot {
   position: fixed;
   z-index: 95;
@@ -3103,6 +3165,11 @@ main:not(.home) > section .enquiry-form__consent input {
     bottom: 14px;
   }
 
+  .quick-contact {
+    right: 14px;
+    bottom: 82px;
+  }
+
   .chatbot__panel {
     right: -6px;
     bottom: 70px;
@@ -3286,6 +3353,15 @@ main:not(.home) > section .enquiry-form__consent input {
 }
 
 @media (max-width: 560px) {
+  .quick-contact {
+    right: 12px;
+    bottom: 80px;
+    gap: 7px;
+  }
+  .quick-contact__link {
+    min-height: 42px;
+    padding: 0 12px;
+  }
   .chatbot {
     right: 12px;
     bottom: 12px;
@@ -3319,4 +3395,3 @@ main:not(.home) > section .enquiry-form__consent input {
     min-width: min(245px, 100%);
   }
 }
-

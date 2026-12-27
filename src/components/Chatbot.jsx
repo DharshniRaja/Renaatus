@@ -7,6 +7,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
+import { contactPhoneDisplay } from '../data/contact'
 
 const welcomeMessage = {
   role: 'assistant',
@@ -97,7 +98,7 @@ export default function Chatbot() {
       if (error.name === 'AbortError' || requestId !== requestIdRef.current) return
       setMessages((current) => [...current, {
         role: 'assistant',
-        text: error.message || 'I could not connect just now. Please try again or call +91 95004 44222.',
+        text: error.message || `I could not connect just now. Please try again or call ${contactPhoneDisplay}.`,
       }])
     } finally {
       if (requestId === requestIdRef.current) {

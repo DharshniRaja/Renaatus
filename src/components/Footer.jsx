@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import {
+  contactPhoneDisplay,
+  contactPhoneHref,
+  contactWhatsAppHref,
+} from '../data/contact'
 
 export default function Footer() {
   return (
@@ -27,9 +32,9 @@ export default function Footer() {
         </nav>
         <div>
           <p className="eyebrow">Contact</p>
-          <a href="tel:+919500444222">+91 95004 44222</a>
+          <a href={contactPhoneHref}>{contactPhoneDisplay}</a>
           <a href="mailto:hello@renaatus.com">hello@renaatus.com</a>
-          <a href="https://wa.me/919500444222" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href={contactWhatsAppHref} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
         <address>
           <p className="eyebrow">Site office</p>

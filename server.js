@@ -5,6 +5,7 @@ import rateLimit from 'express-rate-limit'
 import { appendFile, mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { answerChat, validateChatMessages } from './api/chat-utils.js'
 
 const app = express()
 const port = Number(process.env.PORT || 3001)
@@ -20,129 +21,23 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
 })
 
-app.use('/api', apiLimiter)
-
-const faq = [
-  {
-    terms: ['about', 'renaatus', 'company', 'group'],
-    answer:
-      'Renaatus is a four-generation construction group from Erode. Its work spans EPC construction, public landmarks, roads and bridges, Renacon building materials and homes across India, Maldives and Mauritius.',
-  },
-  {
-    terms: ['varam', 'configuration', 'bhk'],
-    answer:
-      'Renaatus Varam is a Vastu-compliant residential project in Kalapatti, Coimbatore, with 144 homes across two blocks. It offers 2 and 3 BHK homes from 1,139 to 1,407 sq ft. RERA: TN/11/BUILDING/0202/2025.',
-  },
-  {
-    terms: ['amenity', 'amenities', 'clubhouse', 'gym'],
-    answer:
-      'Renaatus Varam includes a clubhouse, gym, yoga and meditation areas, rooftop gardens, sky lounge, games room, party area, barbecue counter, kids’ play area, coworking space and landscaped spaces.',
-  },
-  {
-    terms: ['location', 'where', 'projects', 'country'],
-    answer:
-      'Renaatus projects are across India, Maldives and Mauritius. Key work includes Renaatus Varam in Coimbatore, public and infrastructure projects in Tamil Nadu, and residential and institutional projects in Maldives and Mauritius.',
-  },
-  {
-    terms: ['renacon', 'aac', 'block', 'manufacturing'],
-    answer:
-      'Renacon is Renaatus’ building-materials house. It began AAC manufacturing in 2012 and operates plants in Arcot, Tirunelveli, Perundurai and Naidupeta. The Perundurai plant has a capacity of 1,500 m³/day.',
-  },
-  {
-    terms: ['site visit', 'visit', 'schedule'],
-    answer:
-      'You can schedule a Renaatus Varam site visit through the enquiry form or call +91 95004 44222. The model house is in Kalapatti, Coimbatore.',
-  },
-  {
-    terms: ['contact', 'phone', 'email', 'whatsapp'],
-    answer:
-      'You can call +91 95004 44222, email hello@renaatus.com, or use WhatsApp at https://wa.me/919500444222.',
-  },
-]
-
-function faqAnswer(message) {
-  const text = message.toLowerCase()
-  const match = faq.find((item) => item.terms.some((term) => text.includes(term)))
-  return (
-    match?.answer ||
-    'I can help with Renaatus, Renaatus Varam, Renacon, project locations and site visits. Please ask a specific question or use the enquiry form for a personal response.'
-  )
-}
-
-function validMessage(value) {
-  return typeof value === 'string' && value.trim().length >= 2 && value.trim().length <= 800
-}
-
-app.post('/api/chat', async (request, response) => {
-  const messages = request.body?.messages
-  if (
-    !Array.isArray(messages) ||
-    messages.length === 0 ||
-    messages.length > 14 ||
-    messages.some((item) =>
-      !item ||
-      !['user', 'assistant'].includes(item.role) ||
-      typeof item.content !== 'string' ||
-      item.content.trim().length < 1 ||
-      item.content.length > 800
-    )
-  ) {
-    response.status(400).json({ error: 'Please send a valid conversation with messages under 800 characters.' })
-    return
-  }
-
-  const latestUserMessage = [...messages].reverse().find((item) => item.role === 'user')?.content
-  if (!latestUserMessage) {
-    response.status(400).json({ error: 'Please enter a question.' })
-    return
-  }
-
-  if (!process.env.OPENAI_API_KEY) {
-    response.json({ answer: faqAnswer(latestUserMessage), source: 'faq' })
-    return
-  }
-
-  try {
-    const llmResponse = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-        temperature: 0.2,
-        max_tokens: 550,
-        messages: [
-          {
-            role: 'system',
-            content:
-              'You are the official Renaatus virtual assistant. Known information: Renaatus works in EPC construction, infrastructure, building materials and residential development across India, Maldives and Mauritius. Renaatus Varam is in Kalapatti, Coimbatore, with 144 Vastu-compliant 2 and 3 BHK homes; RERA TN/11/BUILDING/0202/2025. Renacon makes AAC blocks and lists plants at Arcot, Tirunelveli, Perundurai and Naidupeta. Never invent prices, availability, specifications, project progress or claims. If a detail is unavailable, say so and direct the visitor to hello@renaatus.com or +91 95004 44222. Keep answers concise and useful.',
-          },
-          ...messages.map(({ role, content }) => ({ role, content: content.trim() })),
-        ],
-      }),
-    })
-
-    const data = await llmResponse.json().catch(() => ({}))
-    if (!llmResponse.ok) {
-      const message = data?.error?.message || 'The AI service is temporarily unavailable.'
-      response.status(llmResponse.status === 429 ? 429 : 502).json({ error: message })
-      return
-    }
-
-    response.json({
-      answer:
-        data?.choices?.[0]?.message?.content ||
-        'I could not answer that just now. Please use the enquiry form for a personal response.',
-      source: 'openai',
-    })
-  } catch {
-    response.status(502).json({ error: 'Unable to connect to the AI service. Please try again in a moment.' })
-  }
+const chatLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 50,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
 })
 
-app.post('/api/enquiry', async (request, response) => {
+app.post('/api/chat', chatLimiter, async (request, response) => {
+  const messages = request.body?.messages
+  const validationError = validateChatMessages(messages)
+  if (validationError) return response.status(400).json({ error: validationError })
+
+  const result = await answerChat(messages)
+  return response.status(result.status).json(result.body)
+})
+
+app.post('/api/enquiry', apiLimiter, async (request, response) => {
   const { name, email, phone, project, type, message, consent } = request.body || {}
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ''))
   if (

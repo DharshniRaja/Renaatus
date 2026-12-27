@@ -6,6 +6,7 @@ import Magnetic from '../components/Magnetic'
 import RenaatusImage from '../components/RenaatusImage'
 import RenaatusVideo from '../components/RenaatusVideo'
 import { projects, renaatusImage } from '../data/projects'
+import { contactPhoneDisplay, contactPhoneHref } from '../data/contact'
 import { publicAsset } from '../utils/publicAsset'
 import {
   initHeroAnimation,
@@ -251,7 +252,7 @@ export default function Home() {
           <p>Talk to us about a project, a partnership or a home.</p>
           <div>
             <Magnetic><Link className="button button--gold" to="/contact" data-cursor="Enquire">Enquire now</Link></Magnetic>
-            <a className="button button--glass" href="tel:+919500444222" data-cursor="Call">Call +91 95004 44222</a>
+            <a className="button button--glass" href={contactPhoneHref} data-cursor="Call">Call {contactPhoneDisplay}</a>
           </div>
         </div>
       </section>

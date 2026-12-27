@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Magnetic from './Magnetic'
+import { contactWhatsAppHref } from '../data/contact'
 
 const initial = {
   name: '',
@@ -83,7 +84,7 @@ export default function EnquiryForm() {
         <Magnetic>
           <button className="button button--gold" type="submit" disabled={status === 'loading'}>{status === 'loading' ? 'Sending...' : 'Send Enquiry'}</button>
         </Magnetic>
-        <a className="button button--outline" href="https://wa.me/919500444222" target="_blank" rel="noreferrer">Message on WhatsApp</a>
+        <a className="button button--outline" href={contactWhatsAppHref} target="_blank" rel="noreferrer">Message on WhatsApp</a>
       </div>
     </form>
   )

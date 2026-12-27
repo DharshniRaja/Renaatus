@@ -4,6 +4,7 @@ import { gsap } from './animations/gsap'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Chatbot from './components/Chatbot'
+import QuickContact from './components/QuickContact'
 import Cursor from './components/Cursor'
 import Preloader from './components/Preloader'
 import Home from './pages/Home'
@@ -40,6 +41,8 @@ function ScrollManager() {
 }
 
 function AppLayout() {
+  const location = useLocation()
+
   return (
     <>
       <Preloader />
@@ -64,6 +67,7 @@ function AppLayout() {
         <i />
       </div>
       <Footer />
+      {location.pathname === '/contact' && <QuickContact />}
       <Chatbot />
     </>
   )
